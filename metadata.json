@@ -1,0 +1,6 @@
+{
+  "name": "J.A.R.V.E.S",
+  "description": "Real-time voice companion powered by Gemini Multimodal Live API for KM Rafi Chowdhury, featuring 11 distinct specialist agents, Asia/Dhaka scheduling, Boss Lock security, and daily Agent Assembly.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

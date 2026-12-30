@@ -1,0 +1,202 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", "Noto Sans Bengali", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-cosmos: #05070d;
+  --bg-canvas: #090d16;
+  --bg-glass: rgba(11, 16, 30, 0.72);
+  --bg-glass-strong: rgba(13, 19, 36, 0.86);
+  --border-cyan: rgba(0, 229, 255, 0.2);
+  --border-violet: rgba(168, 85, 247, 0.28);
+  --text-primary: #f2f6fc;
+  --text-secondary: #9bb0cb;
+  --text-muted: #5d708d;
+  --accent-cyan: #00e5ff;
+  --accent-violet: #a855f7;
+  --accent-pink: #ec4899;
+  --accent-gold: #f5b942;
+  --accent-emerald: #22d39c;
+  --accent-danger: #ef5a6f;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: var(--bg-cosmos);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tab {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Deep cosmic starfield backdrop */
+.jarvis-cosmos {
+  background-color: #05070d;
+  background-image:
+    radial-gradient(circle at 50% 46%, rgba(124, 58, 237, 0.14) 0%, rgba(0, 229, 255, 0.05) 28%, rgba(5, 7, 13, 0.96) 64%),
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+    radial-gradient(1px 1px at 26% 74%, rgba(0, 229, 255, 0.55) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 42% 14%, rgba(216, 180, 254, 0.6) 50%, transparent 100%),
+    radial-gradient(1px 1px at 58% 82%, rgba(255, 255, 255, 0.45) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 73% 24%, rgba(0, 229, 255, 0.5) 50%, transparent 100%),
+    radial-gradient(1px 1px at 86% 62%, rgba(255, 255, 255, 0.45) 50%, transparent 100%),
+    radial-gradient(1px 1px at 91% 12%, rgba(196, 181, 253, 0.55) 50%, transparent 100%),
+    radial-gradient(1px 1px at 7% 52%, rgba(168, 85, 247, 0.5) 50%, transparent 100%),
+    radial-gradient(1px 1px at 66% 48%, rgba(255, 255, 255, 0.35) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 34% 38%, rgba(0, 229, 255, 0.35) 50%, transparent 100%);
+}
+
+/* Dark glass panel matching reference image */
+.jarvis-glass {
+  background: linear-gradient(180deg, rgba(13, 19, 36, 0.78) 0%, rgba(7, 11, 22, 0.84) 100%);
+  border: 1px solid rgba(99, 132, 200, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 12px 40px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px);
+}
+
+.jarvis-glass-glow {
+  background: linear-gradient(180deg, rgba(16, 22, 42, 0.84) 0%, rgba(9, 13, 26, 0.9) 100%);
+  border: 1px solid rgba(0, 229, 255, 0.28);
+  box-shadow:
+    0 0 28px rgba(0, 229, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+/* Subtle scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.35);
+}
+
+@keyframes jarvis-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes jarvis-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes jarvis-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+@keyframes jarvis-ring-pulse {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.26);
+    opacity: 0.08;
+  }
+  100% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+}
+
+@keyframes jarvis-eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes jarvis-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-spin-slow {
+  animation: jarvis-spin-slow 44s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: jarvis-spin-reverse 58s linear infinite;
+}
+
+.animate-breathe {
+  animation: jarvis-breathe 4.4s ease-in-out infinite;
+}
+
+.animate-ring-pulse {
+  animation: jarvis-ring-pulse 2.2s ease-out infinite;
+}
+
+.animate-fade-up {
+  animation: jarvis-fade-up 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-eq-bar {
+  animation: jarvis-eq-bar 0.95s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .animate-spin-reverse,
+  .animate-breathe,
+  .animate-ring-pulse,
+  .animate-eq-bar,
+  .animate-fade-up {
+    animation: none !important;
+  }
+}
